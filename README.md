@@ -1,58 +1,56 @@
-# Security Assessment Portfolio — Syed Ashar Hussain
+# Security Assessment Portfolio – Syed Ashar Hussain
 
-Penetration Tester & Security Engineer | MS in Cybersecurity (NED University) | Full-Stack Developer
+Penetration testing and secure code review work samples by a security engineer with an MS in Information Security (NED University).
 
-This repository contains full, self-directed security assessments demonstrating hands-on penetration testing and secure code review skills, combining static code analysis (SAST) with live exploitation (DAST).
+📄 **Full report (PDF):** [Penetration_Testing_Portfolio.pdf](Penetration_Testing_Portfolio.pdf)
 
-📄 **[Read the combined portfolio PDF](./Penetration_Testing_Portfolio.pdf)**
+> All testing was performed on **self-hosted, intentionally vulnerable OWASP training applications**. No production systems, third-party systems or real user data were involved.
 
 ---
 
 ## Engagements
 
-### 1. OWASP Juice Shop — Web Application VAPT
-Manual penetration test of a deliberately vulnerable web application, focused on authentication, access control, and API-level security.
+### 1. OWASP Juice Shop – Web Application VAPT
+**Tools:** Nmap, Nikto, Burp Suite, curl · **Overall risk:** Critical
 
-| Finding | Severity |
-|---|---|
-| SQL Injection — Authentication Bypass | Critical |
-| Insecure Direct Object Reference (IDOR) — Basket Access | High |
-| Missing Rate Limiting on Login | Medium |
-| Permissive CORS Policy | Informational |
+| ID | Finding | Severity | Location |
+|----|---------|----------|----------|
+| F1 | SQL Injection – authentication bypass (admin account takeover) | Critical | `POST /rest/user/login` |
+| F2 | IDOR – access to other users' baskets | High | `GET /rest/basket/{id}` |
+| F3 | Missing rate limiting on login | Medium | `POST /rest/user/login` |
+| F4 | Permissive CORS policy | Informational | API-wide |
 
-**Tools:** Nmap, Nikto, Burp Suite, sqlmap, manual verification
+Nikto results were manually triaged to remove false positives. The report includes proof of concept, Burp Suite evidence, impact and remediation for every finding.
 
----
+### 2. OWASP NodeGoat – Secure Code Review + Penetration Test
+**Method:** SAST (manual review + Semgrep) and DAST (Burp Suite) · **Stack:** Node.js, Express, MongoDB · **Overall risk:** Critical
 
-### 2. OWASP NodeGoat — Secure Code Review + Penetration Test
-Combined static code review and live exploitation of a Node.js/Express/MongoDB application, demonstrating the full workflow from reading source code to proving real, exploitable impact.
+| ID | Finding | Severity | Location |
+|----|---------|----------|----------|
+| F1 | Plaintext password storage | Critical | `app/data/user-dao.js` |
+| F2 | NoSQL injection – partial auth bypass / user enumeration | High | `POST /login` |
+| F3 | IDOR – other users' financial data | High | `GET /allocations/{id}` |
+| F4 | Server-Side Request Forgery (SSRF) | High | `GET /research` |
+| F5 | Open redirect | Medium | `GET /learn` |
 
-| Finding | Severity |
-|---|---|
-| Plaintext Password Storage | Critical |
-| NoSQL Injection — Partial Authentication Bypass / User Enumeration | High |
-| IDOR — Unauthorized Access to Other Users' Financial Data | High |
-| Server-Side Request Forgery (SSRF) | High |
-| Open Redirect | Medium |
-
-**Tools:** Manual source code review, Semgrep, Nmap, Burp Suite
+Every finding was confirmed with a live proof of concept and mapped back to the vulnerable code, with a fix for each.
 
 ---
 
 ## Methodology
+1. **Reconnaissance:** service and port enumeration (Nmap) and automated surface scanning (Nikto)
+2. **False-positive triage:** manual verification of every automated result
+3. **Manual and static testing:** authentication, sessions, access control and injection points (Burp Suite), plus source code review (manual and Semgrep)
+4. **Exploitation and verification:** each issue confirmed with request/response evidence
+5. **Reporting:** severity, location, proof of concept, impact and remediation for each finding
 
-Every finding in both reports was independently verified through live proof of concept, not based on scanner output or static analysis alone. Automated tool results (Nikto, Semgrep) were manually triaged to separate real findings from false positives before inclusion.
+**Skills shown:** OWASP Top 10 · SAST/DAST · Burp Suite · Nmap · Nikto · Semgrep · severity rating · client-style reporting
 
-1. **Reconnaissance** — service enumeration and automated surface scanning
-2. **False-positive triage** — manual verification of every automated finding
-3. **Manual + static testing** — source code review combined with live request manipulation via Burp Suite
-4. **Exploitation & verification** — confirmed via request/response evidence
-5. **Reporting** — severity-rated findings with proof of concept, impact analysis, and remediation guidance
+---
 
 ## About
+- MS Information Security – NED University of Engineering & Technology
+- BS Software Engineering – DHA Suffa University
+- Cybersecurity Intern – National Bank of Pakistan (VAPT, SOC monitoring, risk assessment)
 
-MS in Information Security (NED University), BS in Software Engineering (DHA Suffa University). Cybersecurity internship at National Bank of Pakistan (application security, infrastructure security, SOC operations). Cybercrime Investigations certification (Maltego).
-
-Both assessments in this repository were performed against self-hosted, intentionally vulnerable training applications maintained by OWASP. No production systems or real user data were involved.
-
-**Contact:** asharhusain663@gmail.com | [LinkedIn](https://www.linkedin.com/in/syedasharhussain/) | [GitHub](https://github.com/Ashar-18)
+**Contact:** asharhusain663@gmail.com · [LinkedIn](https://linkedin.com/in/syedasharhussain) · [Portfolio](https://syedasharhussain.netlify.app) · [GitHub](https://github.com/Ashar-18)
